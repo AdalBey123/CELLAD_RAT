@@ -1,0 +1,12 @@
+colorama==0.4.6
+cryptography==41.0.7
+flask==3.0.0
+requests==2.31.0
+pycryptodome==3.19.0
+python-nmap==0.7.1
+termcolor==2.4.0
+pillow==10.1.0
+pynput==1.7.6
+pyautogui==0.9.54
+opencv-python==4.8.1.78
+pyshark==0.6

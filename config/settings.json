@@ -1,0 +1,24 @@
+{
+  "LHOST": "0.0.0.0",
+  "LPORT": 4444,
+  "SSL": false,
+  "AES_KEY": "Buraya_anahtar_gelir_amk",
+  "MODULES": ["camera", "sms", "location", "files", "microphone", "contacts", "clipboard", "shell"],
+  "PAYLOAD": {
+    "name": "CELLAD.apk",
+    "icon": "ic_launcher.png",
+    "permissions": ["INTERNET", "CAMERA", "READ_SMS", "ACCESS_FINE_LOCATION", "RECORD_AUDIO"]
+  },
+  "SERVER": {
+    "enable": false,
+    "host": "127.0.0.1",
+    "port": 5000,
+    "username": "admin",
+    "password": "cellad123"
+  },
+  "LOGGING": {
+    "level": "INFO",
+    "file": "logs/CELLAD.log",
+    "max_size": 10485760
+  }
+}

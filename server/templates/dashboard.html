@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CELLAD RAT - Dashboard</title>
+    <style>
+        body {
+            background: #0a0a0a;
+            color: #00ff00;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+        }
+        .banner {
+            color: #ff0000;
+            font-size: 24px;
+            text-align: center;
+            border: 2px solid #ff0000;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .status {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .modules {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        .module {
+            background: #1a1a1a;
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #00ff00;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .module:hover {
+            background: #2a2a2a;
+        }
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="banner">
+        ██████  ███████ ██      ██      █████  ██████<br>
+        ██      ██      ██      ██     ██   ██ ██   ██<br>
+        ██      █████   ██      ██     ███████ ██   ██<br>
+        ██      ██      ██      ██     ██   ██ ██   ██<br>
+        ██████ ███████ ███████ ███████ ██   ██ ██████
+    </div>
+    
+    <div class="status">
+        <h2>📡 Sistem Durumu</h2>
+        <p>Durum: <span id="status">Bağlanıyor...</span></p>
+        <p>Versiyon: v3.0</p>
+        <p>Bağlı Cihaz: Yok</p>
+    </div>
+    
+    <h2>🛠️ Modüller</h2>
+    <div class="modules">
+        <div class="module" onclick="runModule('camera')">📷 Kamera</div>
+        <div class="module" onclick="runModule('sms')">💬 SMS</div>
+        <div class="module" onclick="runModule('location')">📍 Konum</div>
+        <div class="module" onclick="runModule('files')">📂 Dosyalar</div>
+        <div class="module" onclick="runModule('microphone')">🎙️ Mikrofon</div>
+        <div class="module" onclick="runModule('contacts')">👥 Rehber</div>
+        <div class="module" onclick="runModule('clipboard')">📋 Pano</div>
+        <div class="module" onclick="runModule('shell')">💻 Shell</div>
+    </div>
+    
+    <div class="footer">
+        CELLAD RAT v3.0 - Orrrrospu Professional Edition<br>
+        ⚠️ Sadece eğitim içindir!
+    </div>
+    
+    <script>
+        // API durum kontrolü
+        fetch('/api/status')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('status').textContent = '✅ Online';
+                document.getElementById('status').style.color = '#00ff00';
+            })
+            .catch(() => {
+                document.getElementById('status').textContent = '❌ Offline';
+                document.getElementById('status').style.color = '#ff0000';
+            });
+        
+        function runModule(name) {
+            fetch('/api/command', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({cmd: name})
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(`✅ ${name} modülü çalıştırıldı!\nSonuç: ${data.result}`);
+            });
+        }
+    </script>
+</body>
+</html>
