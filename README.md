@@ -25,7 +25,7 @@ Yasadışı kullanımda anneni sikerler, hapse atarlar, sikini keserler!
 ## 🛠️ KURULUM
 ```bash
 # Klonla
-git clone https://github.com/SENIN_USER/CELLAD_RAT.git
+git clone https://github.com/AdalBey123/CELLAD_RAT.git
 cd CELLAD_RAT
 
 # Gereklilikleri yükle
